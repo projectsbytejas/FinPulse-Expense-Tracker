@@ -1,0 +1,9 @@
+def calculate_balance(income: float, expenses: list[float]) -> float:
+    return round(income - sum(expenses), 2)
+
+def summarize_expenses(records: list[dict]) -> dict[str, float]:
+    summary = {}
+    for item in records:
+        cat = item.get("category", "General")
+        summary[cat] = round(summary.get(cat, 0.0) + float(item["amount"]), 2)
+    return summary
