@@ -14,3 +14,9 @@ def check_budget_status(spent: float, limit: float) -> str:
     if spent >= 0.8 * limit:
         return "WARNING"
     return "HEALTHY"
+
+def export_summary_csv(summary: dict[str, float]) -> str:
+    lines = ["Category,Amount"]
+    for category, amount in summary.items():
+        lines.append(f"{category},{amount:.2f}")
+    return "\n".join(lines)
