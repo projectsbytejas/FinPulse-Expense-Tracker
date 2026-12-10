@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM)
+
+if git diff --cached | grep -E '^\+.*[[:space:]]+$'; then
+  echo "Commit blocked: trailing whitespace detected."
+  exit 1
+fi
+
+if [ -n "$STAGED_FILES" ] && grep -rnE '(AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z\-_]{35}|sk-[A-Za-z0-9]{20,}|api[_-]?key\s*=\s*["\x27][^"\x27]+["\x27])' $STAGED_FILES; then
+  echo "Commit blocked: potential secret or API key detected."
+  exit 1
+fi
+
+exit 0
