@@ -7,3 +7,10 @@ def summarize_expenses(records: list[dict]) -> dict[str, float]:
         cat = item.get("category", "General")
         summary[cat] = round(summary.get(cat, 0.0) + float(item["amount"]), 2)
     return summary
+
+def check_budget_status(spent: float, limit: float) -> str:
+    if spent > limit:
+        return "EXCEEDED"
+    if spent >= 0.8 * limit:
+        return "WARNING"
+    return "HEALTHY"
