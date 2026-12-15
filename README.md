@@ -8,10 +8,10 @@ FinPulse records expenses, summarises spending by category and month, checks spe
 
 | Name | USN | Role | Feature branch |
 |------|-----|------|----------------|
-| YOUR NAME | USN | Team lead: CI, docs, releases | `feature/release-docs` |
-| R | USN | Expense entry and validation | `feature/expense-entry` |
-| A | USN | Monthly summary | `feature/monthly-summary` |
-| V | USN | Text charts and demo CLI | `feature/charts-cli` |
+| M TEJAS NAVADA | 1KS25CM010 | Team lead: CI, docs, releases | `feature/release-docs` |
+| ROHAN M | 1KS25CM019 | Expense entry and validation | `feature/expense-entry` |
+| AARUSH CU | 1KS25CM002 | Monthly summary | `feature/monthly-summary` |
+| VEERESH YALIGAR | 1KS25CM031 | Text charts and demo CLI | `feature/charts-cli` |
 
 ## Features
 
