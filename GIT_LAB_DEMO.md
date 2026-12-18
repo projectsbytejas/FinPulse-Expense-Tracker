@@ -158,3 +158,6 @@ The workflow `.github/workflows/tests.yml` runs the unit tests on pushes and Pul
 4. Switch to a feature branch and show its commit.
 5. Show the merge graph and tags.
 6. Open GitHub Pull Request and Actions pages (after you complete those online steps).
+
+## Team presentation tip
+Each member should explain at least one Git operation and one application module.
