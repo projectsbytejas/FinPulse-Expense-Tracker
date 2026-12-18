@@ -55,3 +55,6 @@ Replace `YOUR_USERNAME` with the GitHub account that will own the repository. Th
 
 ## Academic note
 This is an educational mini project. Expense information is stored locally in `finpulse.db`; do not enter sensitive financial information.
+
+### Demo
+Use the sidebar form to add a sample transaction during the classroom demonstration.
