@@ -1,16 +1,14 @@
 #!/bin/sh
 set -eu
 echo "Running FinPulse pre-commit checks..."
-if git diff --cached --name-only -- '*.py' | grep -q .; then
-  if git diff --cached --check; then
-    :
-  else
-    echo "ERROR: whitespace errors found in staged changes."
-    exit 1
-  fi
-  if git diff --cached -- '*.py' | grep -E '^\+.*(API_KEY|SECRET_KEY|PASSWORD)[[:space:]]*=[[:space:]]*["'"'][^"'"']+' >/dev/null; then
-    echo "ERROR: possible hard-coded secret. Remove it before committing."
-    exit 1
-  fi
+if git diff --cached --check; then
+  :
+else
+  echo "ERROR: whitespace errors found in staged changes."
+  exit 1
+fi
+if git diff --cached -- '*.py' | grep -E '^\+.*(API_KEY|SECRET_KEY|PASSWORD)[[:space:]]*=' >/dev/null; then
+  echo "ERROR: possible hard-coded secret assignment. Remove it before committing."
+  exit 1
 fi
 echo "FinPulse pre-commit checks passed."
